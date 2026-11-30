@@ -44,7 +44,8 @@ Give Unraid users who run local LLMs a kernel that turns on what multi-GPU infer
 | 7.4.1 kernel | Builds in CI (intel, nvidia, amd variants) from `ich777/unraid_kernel` 6.18.64. No ZFS, no md check, not compared with Lime's official inputs, not booted. |
 | CI | GitHub-hosted builds work, about 40-45 min per variant. Artifacts only, no release workflow. |
 | Upstream watch | Daily, but too noisy (mainline display fixes, every NVIDIA tag). |
-| Plugin | Read-only compatibility checker only (`plugin/p2p-compat-check`). |
+| On-server auto build (`autokernel/`) | Working. A dry run on 7.4.0 built `6.18.60-Unraid-llm` with Lime's inputs, the 7.5 Xeon P2PDMA and DRM patches, ZFS 2.4.4 and NVIDIA open 580.196.07 (1,318 modules) in about 15 min. Running on the reference server, armed for the 7.4.1 update (2026-11-30). |
+| Plugin | Read-only compatibility checker only (`plugin/p2p-compat-check`). `autokernel/` is its working core. |
 | Repo hygiene | ~100 MB of binaries committed under `release-staging/`. Old name references. Root-level docs specific to 7.4.0. |
 | Hardware | 3 x Arc Pro B50 + Arc A310 now. An NVIDIA L2 is coming. |
 
@@ -78,3 +79,4 @@ Each step has a self-contained brief in [handoffs/](handoffs/). Do them in order
 | 2026-11-30 | Tags follow the Unraid version, uname is `-Unraid-llm` | The owner asked for tags that match Unraid. uname has to start with the Linux version. |
 | 2026-11-30 | NVIDIA userspace from the stock package, only open modules from here | No proprietary redistribution, and the same userspace as the stock plugin |
 | 2026-11-30 | Linux 7.5 Intel Xeon P2PDMA patches: include. ACS/ATS rework: exclude. | Small and safe vs. large and risky |
+| 2026-11-30 | Build on the server after Update OS (`autokernel/`), not only in CI | Unraid 7 has no public zip URL (Lime's account server hands out the download link to licensed keys), so the release's own files on the flash are the only clean source of Lime's inputs. CI builds stay useful for checking that a release builds and for published releases. |

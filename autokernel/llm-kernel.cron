@@ -1,0 +1,2 @@
+# Every 2 minutes: keep the boot default matched to the Unraid release on the flash, build when needed.
+*/2 * * * * /bin/bash /boot/config/llm-kernel/llm-kernel-follow.sh >/dev/null 2>&1

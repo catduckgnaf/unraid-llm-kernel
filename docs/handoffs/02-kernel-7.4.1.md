@@ -6,6 +6,8 @@ Publish GitHub Release **`7.4.1`** containing one kernel, **`6.18.64-Unraid-llm`
 
 ## Context
 
+- **Update 2026-11-30:** the reference server builds 7.4.1 itself with [`autokernel/`](../../autokernel/README.md) after Update OS. That covers Lime-exact inputs, the 7.5 patches, ZFS and NVIDIA. This handoff is still the path to *published* CI releases. Note that the official zip has no public URL: `stable.dl.unraid.net/unRAIDServer-<ver>-x86_64.zip` returns 404 for 7.4.1, and Update OS gets its link from Lime's account server. CI has to take Lime's inputs from a checked source, such as a `bzmodules` uploaded by the owner, or ich777's tree diffed against one.
+
 - Unraid 7.4.1 ships Linux `6.18.64-Unraid` and ZFS `2.4.4_6.18.64_Unraid-1_LT`. Per its release notes it builds more storage controller drivers into the kernel and drops `sata_inic162x` (data corruption, stable commit `86d16cc6de7f`).
 - `.github/workflows/kernel-build-741.yml` already builds three variants (`intel-741`, `nvidia-741`, `amd-741`) from `ich777/unraid_kernel` release `6.18.64-Unraid` (SHA-256 `177852d0a1abafdf56074262ada1cec1daba55144ef2182b5455df6db15fa7d7`), with `build/7.4.1/config` and three patches. It doesn't build ZFS, doesn't check md-mod, and doesn't publish a release.
 - **Provenance gap:** `build/7.4.1/config` (from the ich777 tarball) says `CONFIG_CC_VERSION_TEXT="gcc (GCC) 14.2.0"`, while Lime's own 7.4.0 config said GCC 16.2.0. Check whether the ich777 tree equals Lime's before trusting it.
