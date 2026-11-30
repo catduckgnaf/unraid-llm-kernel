@@ -59,6 +59,14 @@ Even with P2PDMA built in, `pci_p2pdma_distance()` can refuse a pair:
 4. **Both GPUs on the same CPU socket.** Root-complex P2P across sockets (over UPI) is often missing or slow. Put cards that will be split together on one socket's root ports, and pin the container to that NUMA node.
 5. **Resizable BAR.** The peer has to be able to map the whole VRAM BAR. The B50s show `BAR 2: current size: 16GB`. If you see 256 MB, turn on Above 4G decoding and Resizable BAR in the BIOS.
 
+6. **Kernel config dependencies.** `PCI_P2PDMA` depends on `ZONE_DEVICE`, which needs `MEMORY_HOTPLUG` and `MEMORY_HOTREMOVE`. If any of those is off, `make olddefconfig` silently turns P2PDMA off again. Lime's config has them, and the build scripts here fail if `CONFIG_PCI_P2PDMA=y` doesn't survive `olddefconfig`.
+
+The maintainer's own guide covers the same ground for any distribution: [inferzero "Several GPUs"](https://rizagp.github.io/inferzero/multi-gpu.html#p2pdma), also `site/multi-gpu.html` in the repo. Two measurements from it matter here:
+- **Same socket:** moving one B50 under the same CPU as the other took the split prompt from about 710 to about 975 tok/s.
+- **A card in a chipset or x4 slot sets the pace for the whole split.** There, the layer split (`--split layer`) needs far less traffic: 2,075 against 1,149 tok/s on that pair. That's relevant to the reference server's third B50 on x4.
+
+The maintainer also notes that multi-GPU settings are tuned per machine. A setup measured on one board (slots, sockets, card count) has to be measured again on another. See [handoff 05](handoffs/05-inferzero-followups.md).
+
 Reference server topology (dual Xeon Gold 6140, Skylake-SP, model 85):
 
 ```

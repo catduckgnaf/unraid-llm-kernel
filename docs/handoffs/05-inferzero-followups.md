@@ -28,7 +28,16 @@ Produce the measurements upstream inferzero (`rizagp/inferzero`) asked for, and 
 2. **PR #112 (KVSPLIT):** a KL check against the f32 reference (`runz --dump-logits`, compared the way the inferzero docs describe). Also implement rizagp's request that GPUs without a kv-head don't load its weights or make its caches.
 3. **Issue #113 (automatic GPU order):** design only, as rizagp laid out: measure links per GPU before placing shards, cache the result keyed by the device set and driver, use the fastest host link as rank 0, keep driver order on ties, and allow a manual override.
 4. **`ARC_TP_DEVSYNC=1` on B50s (new, needs P2P):** `--gpus 2` and `--gpus 3`, `ARC_TP_P2P=1` with and without DEVSYNC, pp4096 / tg128 / 64K. If it fixes the generation loss of direct sums, that's the strongest argument for this kernel. Post it on #59 and add it to [../p2pdma.md](../p2pdma.md).
-5. **A generation-sized link test for the P2P rule:** time a generation-sized sum both ways (about 20 KB, 80 per token) and give rizagp numbers for the 0.8x-rule fix (#107 comment of 2026-11-30).
+5. **Re-tune the reference server's multi-GPU setup.** The maintainer (2026-11-30): "today's [multi-GPU] setup is adjusted for one's specific config, so for your machine it needs to be tuned again." There's no multi-GPU tuner yet: `bench/gpu_sweep.sh` tunes one GPU, and an in-engine `--tune` is planned (`docs/plan-2026-11-30.md` section 6). Measure by hand on the P2P kernel, for the production model at 4K, 64K and 200K contexts and with `--slots 4` batched:
+   - `--gpus 2` (the two x8 cards only) vs `--gpus 3` (adds the x4 card);
+   - `--split layer` vs the default tensor split. The maintainer's x4 pair read prompts at 2,075 tok/s with the layer split against 1,149 tensor.
+   - `ARC_TP_P2P=0` / `=1`;
+   - GPU order: x4 card last (`ARC_GPU_ORDER` from PR #107's branch, or the automatic order when #113 lands);
+   - `ARC_TP_ATT_KVSPLIT=1` (3 GPUs);
+   - `ARC_TP_DEVSYNC=1` (task 4).
+
+   Also run `bench/gpu_sweep.sh --quick` once per card kind for the single-GPU switches. Pick the best and safe combination (logits checked) for the production template, and record the table in [../p2pdma.md](../p2pdma.md).
+6. **A generation-sized link test for the P2P rule:** time a generation-sized sum both ways (about 20 KB, 80 per token) and give rizagp numbers for the 0.8x-rule fix (#107 comment of 2026-11-30).
 
 ## Checks
 
