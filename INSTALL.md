@@ -1,5 +1,7 @@
 # Manual install and rollback
 
+> This page covers release **v1.0.0 (Unraid 7.4.0, `6.18.60-Unraid-p2p`)**. For 7.4.1 and later, see [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/handoffs/02-kernel-7.4.1.md](docs/handoffs/02-kernel-7.4.1.md). The recommended install method (a `/boot/vers/<name>` folder + `unraidvers=`) is described in [docs/unraid-kernel-internals.md](docs/unraid-kernel-internals.md).
+
 **Experimental and unsupported.** This guide is for Unraid 7.4.0 / Linux 6.18.60 only. Do not proceed without physical or out-of-band access and a verified way to restore the stock boot files. No install or boot test has been performed by this project.
 
 ## Before starting

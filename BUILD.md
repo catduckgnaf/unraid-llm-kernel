@@ -1,5 +1,7 @@
 # Build and provenance
 
+> This page covers release **v1.0.0 (Unraid 7.4.0, `6.18.60-Unraid-p2p`)**. For 7.4.1 and later, see [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/handoffs/02-kernel-7.4.1.md](docs/handoffs/02-kernel-7.4.1.md). The recommended install method (a `/boot/vers/<name>` folder + `unraidvers=`) is described in [docs/unraid-kernel-internals.md](docs/unraid-kernel-internals.md).
+
 ## Workflow validation and current baseline
 
 The ordinary `Validate repository contents` workflow checks repository structure and documentation only; it does not build a kernel. The bounded GitHub-hosted `Reproducible Unraid 7.4.0 kernel build` workflow builds the two existing variants independently on `ubuntu-latest`, validates source archive hashes and kernel release, checks the NVIDIA open-module version and vermagic, and uploads short-lived build artifacts without creating a release. It intentionally does not fetch or package stock Unraid `bzroot` or prebuilt Unraid binaries. No larger runner is used.

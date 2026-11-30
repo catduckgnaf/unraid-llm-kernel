@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "watch-config.json").read_text())
-UA = "unraid-p2p-kernel-upstream-watch/1.0"
+UA = "unraid-llm-kernel-upstream-watch/1.0"
 
 class Text(HTMLParser):
     def __init__(self): super().__init__(); self.parts=[]
