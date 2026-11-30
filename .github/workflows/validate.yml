@@ -29,11 +29,15 @@ jobs:
           test -x build/build-kernel.sh
           grep -q 'CONFIG_PCI_P2PDMA=y' README.md
           grep -q 'No stock `bzroot`' README.md
-          grep -q 'No boot smoke test' README.md
+          test -s AGENTS.md
+          test -s docs/ROADMAP.md
+          test -d docs/handoffs
           bash -n build/assemble-local-bzroot.sh
           bash -n build/build-kernel.sh
-          for f in README.md BUILD.md INSTALL.md LICENSES.md; do
+          while IFS= read -r f; do
             while IFS= read -r target; do
+              target=${target%%#*}
+              [[ -z $target || $target == http* ]] && continue
               test -e "$(dirname "$f")/$target" || { echo "Missing link target $target from $f"; exit 1; }
-            done < <(grep -oE '\]\([^)]*\.md\)' "$f" | sed -E 's/^\]\((.*)\)$/\1/')
-          done
+            done < <(grep -oE '\]\([^)]+\)' "$f" | sed -E 's/^\]\((.*)\)$/\1/')
+          done < <(git ls-files '*.md')
