@@ -25,6 +25,8 @@ Use cases:
 
 You don't need this kernel for a single GPU or for one model per card.
 
+**Upstream request:** we've asked Lime Technology to turn on `CONFIG_PCI_P2PDMA` and `CONFIG_DMABUF_MOVE_NOTIFY` in the stock kernel. Against their 7.4.1 config that's a three-line change. If they do it, most users won't need this project's kernel. Please upvote: [Unraid feature request](https://product.unraid.net/p/kernel-enable-config_pci_p2pdma-and-config_dmabuf_move_notify-multi-gpu-peer-access-for-ai-llm-workloads).
+
 ## Measured on the reference server
 
 The reference server ("Uranium") has two Xeon Gold 6140 CPUs (Skylake-SP) and 251 GB of RAM. It has three Arc Pro B50s (two on PCIe 3.0 x8 root ports, one on x4) plus an Arc A310, and it boots Unraid in legacy BIOS mode. The model is a 35B-A3B MoE at Q4_K_M, run with inferzero.
@@ -52,7 +54,11 @@ Starting with 7.4.1, releases are tagged with the Unraid version. `uname -r` can
 
 No stock `bzroot` or complete Unraid boot image is distributed. You build `bzroot` on your own server from your stock one. The project only publishes the GPL kernel, the open-source modules and the scripts.
 
-## Install (manual, until the plugin exists)
+## Install
+
+**Recommended: [autokernel](autokernel/README.md).** It builds the kernel on the server from the release you just installed with Update OS, stages it alongside stock, and switches the boot default. Below is the manual method it automates.
+
+### Manual
 
 Read [INSTALL.md](INSTALL.md) (v1.0.0) and [docs/unraid-kernel-internals.md](docs/unraid-kernel-internals.md) first. The safe method, used on the reference server:
 
@@ -79,6 +85,7 @@ GitHub's standard `ubuntu-latest` runners build a full Unraid kernel and its mod
 | [UNRAID-7.4.1-P2P-BACKPORT.md](UNRAID-7.4.1-P2P-BACKPORT.md) | The experimental 7.4.1 patch set as it stands |
 | [UPSTREAM_WATCH.md](UPSTREAM_WATCH.md), `scripts/`, `watch-config.json` | Daily upstream alert workflow |
 | `build/` | Configs, Unraid patches, md sources, build and bzroot assembly scripts |
+| [autokernel/](autokernel/README.md) | On-server build that follows Unraid OS updates: Update OS, then reboot, lands on the LLM kernel (P2PDMA, Linux 7.5 Xeon patches, ZFS, NVIDIA open modules) |
 | `plugin/` | Read-only compatibility checker (start of the plugin) |
 
 ## Safety
