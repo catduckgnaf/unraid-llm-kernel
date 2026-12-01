@@ -25,6 +25,8 @@ Use cases:
 
 You don't need this kernel for a single GPU or for one model per card.
 
+**Upstream request:** we've asked Lime Technology to turn on `CONFIG_PCI_P2PDMA` and `CONFIG_DMABUF_MOVE_NOTIFY` in the stock kernel. Against their 7.4.1 config that's a three-line change. If they do it, most users won't need this project's kernel. Please upvote: [Unraid feature request](https://product.unraid.net/p/kernel-enable-config_pci_p2pdma-and-config_dmabuf_move_notify-multi-gpu-peer-access-for-ai-llm-workloads).
+
 ## Measured on the reference server
 
 The reference server ("Uranium") has two Xeon Gold 6140 CPUs (Skylake-SP) and 251 GB of RAM. It has three Arc Pro B50s (two on PCIe 3.0 x8 root ports, one on x4) plus an Arc A310, and it boots Unraid in legacy BIOS mode. The model is a 35B-A3B MoE at Q4_K_M, run with inferzero.

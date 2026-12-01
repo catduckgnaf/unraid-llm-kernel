@@ -63,6 +63,10 @@ Each step has a self-contained brief in [handoffs/](handoffs/). Do them in order
 | 05 | inferzero follow-ups that depend on this kernel (DEVSYNC on B50s, P2P rule data, PR #111/#112 runs) | [05](handoffs/05-inferzero-followups.md) | the kernel booted | M, mostly runs |
 | 06 | **The plugin** (`unraid-llm-kernel.plg`): install, update, NVIDIA overlay, update-OS guard, rollback, UI, CA listing | [06](handoffs/06-unraid-plugin.md) | 02, 03, 04 | XL. The last PR before new work. |
 
+## Upstream
+
+- 2026-12-01: posted the Unraid feature request "Kernel: enable CONFIG_PCI_P2PDMA and CONFIG_DMABUF_MOVE_NOTIFY" (https://product.unraid.net/p/kernel-enable-config_pci_p2pdma-and-config_dmabuf_move_notify-multi-gpu-peer-access-for-ai-llm-workloads). Against Lime's 7.4.1 config those options (plus the optional `HSA_AMD_P2P`) change exactly three lines, apart from compiler-detected values. If Lime ships it, the custom kernel is only needed for the Linux 7.5 Xeon patch (VM guests) and early access.
+
 ## After that
 
 - Unraid 7.4.2+ and 7.5: repeat step 02 per release, automated by the watch (an Unraid stable alert opens a build PR).
